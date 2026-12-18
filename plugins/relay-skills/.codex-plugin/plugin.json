@@ -6,7 +6,7 @@
     "name": "Rose Digital",
     "url": "https://builtbyrose.co"
   },
-  "homepage": "https://relay.builtbyrose.co",
+  "homepage": "https://itsrelay.app",
   "repository": "https://github.com/jjr-technical-services/relay-agent-skills",
   "license": "MIT",
   "keywords": [
@@ -35,9 +35,9 @@
       "Analytics and operations",
       "Engineering and quality"
     ],
-    "websiteURL": "https://relay.builtbyrose.co",
-    "privacyPolicyURL": "https://relay.builtbyrose.co/privacy",
-    "termsOfServiceURL": "https://relay.builtbyrose.co/terms",
+    "websiteURL": "https://itsrelay.app",
+    "privacyPolicyURL": "https://itsrelay.app/privacy",
+    "termsOfServiceURL": "https://itsrelay.app/terms",
     "defaultPrompt": [
       "Help me choose a Relay workflow and get started.",
       "Research my competitors and draft a positioning comparison.",
@@ -47,7 +47,7 @@
     "composerIcon": "./assets/relay-mark.svg",
     "logo": "./assets/relay-mark.svg",
     "logoDark": "./assets/relay-mark-white.svg",
-    "supportURL": "https://relay.builtbyrose.co/support"
+    "supportURL": "https://itsrelay.app/support"
   },
   "extensions": {
     "com.openai": {

@@ -48,7 +48,7 @@ User installs target `~/.agents/skills` for Codex and `~/.claude/skills` for Cla
 
 ## Optional Relay connection
 
-The bundled MCP endpoint is `https://relay.builtbyrose.co/mcp`. Complete OAuth consent when you want authorized workspace catalog matching, activation, or exact package-file retrieval. Its scopes are `offline_access`, `relay.skills.read`, `relay.skills.route`, and `relay.skills.activate`. Never paste or commit a bearer token.
+The bundled MCP endpoint is `https://itsrelay.app/mcp`. Complete OAuth consent when you want authorized workspace catalog matching, activation, or exact package-file retrieval. Its scopes are `offline_access`, `relay.skills.read`, `relay.skills.route`, and `relay.skills.activate`. Never paste or commit a bearer token.
 
 Native bundled workflows and governed remote asset versions have independent version histories. `library-lock.json` pins every native file. `relay-lock.json` retains the original four promoted remote versions; live verification checks their immutable archives, qualification identities, and OAuth contract. A native package review does not create a remote behavioral qualification or advance a public catalog pointer.
 
@@ -66,4 +66,4 @@ claude plugin validate . --strict
 
 The complete workflow index ships in `plugins/relay-skills/skills/get-started-with-relay/references/workflows.md`. Each included skill retains its MIT license and supporting resources. The native lock records source commits and portability adaptations. Organization-private content and skills without redistribution evidence are excluded from the public bundle.
 
-Relay is operated by JJR Technical Services LLC. [Privacy](https://relay.builtbyrose.co/privacy) · [Terms](https://relay.builtbyrose.co/terms) · [Security](https://relay.builtbyrose.co/security) · [Support](https://relay.builtbyrose.co/support).
+Relay is operated by JJR Technical Services LLC. [Privacy](https://itsrelay.app/privacy) · [Terms](https://itsrelay.app/terms) · [Security](https://itsrelay.app/security) · [Support](https://itsrelay.app/support).

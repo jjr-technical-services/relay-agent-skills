@@ -1,0 +1,28 @@
+{
+  "name": "itsrelay-tag-team",
+  "displayName": "Tag Team",
+  "version": "0.3.2",
+  "description": "A teammate for the work between meetings: budgets and cash forecasts, board and funder reports, grant proposals, sales forecasts, customer health, marketing plans, onboarding, process maps and survey analysis. Works on its own, or tags in Relay agents at itsrelay.app.",
+  "author": {
+    "name": "JJR Technical Services LLC",
+    "url": "https://itsrelay.app"
+  },
+  "homepage": "https://itsrelay.app",
+  "repository": "https://github.com/jjr-technical-services/relay-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "operations",
+    "finance",
+    "board",
+    "sales",
+    "marketing",
+    "grants",
+    "agents"
+  ],
+  "privacyPolicyUrl": "https://itsrelay.app/privacy",
+  "termsOfServiceUrl": "https://itsrelay.app/terms",
+  "supportUrl": "https://itsrelay.app/support",
+  "documentationUrl": "https://github.com/jjr-technical-services/relay-agent-skills#readme",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
