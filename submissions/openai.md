@@ -11,23 +11,34 @@ Status: gated v0.2.1 corrective-release draft. Relay v0.1.56 and the four exact 
 - Category: Developer Tools
 - Short description: Governed skills from Relay
 - Long description: Use four native Relay workflows and an OAuth-protected MCP server to match work to an authorized, version-pinned skill, activate approved matches, and read exact package files.
-- Website: https://relay.builtbyrose.co
-- Support: https://relay.builtbyrose.co/support
-- Privacy: https://relay.builtbyrose.co/privacy
-- Terms: https://relay.builtbyrose.co/terms
-- Security: https://relay.builtbyrose.co/security
+- Website: https://itsrelay.app
+- Support: https://itsrelay.app/support
+- Privacy: https://itsrelay.app/privacy
+- Terms: https://itsrelay.app/terms
+- Security: https://itsrelay.app/security
 - MCP URL type: Universal
-- MCP URL: https://relay.builtbyrose.co/mcp
-- OAuth resource: https://relay.builtbyrose.co/mcp
-- Domain challenge endpoint: https://relay.builtbyrose.co/.well-known/openai-apps-challenge
+- MCP URL: https://itsrelay.app/mcp
+- OAuth resource: https://itsrelay.app/mcp
+- Domain challenge endpoint: https://itsrelay.app/.well-known/openai-apps-challenge
 
 ## Tool annotations
 
+Directory clients (claude.ai and ChatGPT directory installs) see these ten tools and are granted 8 scopes (offline_access, relay.skills.read, relay.skills.route, relay.skills.activate, relay.assets.read, relay.runs.create, relay.runs.read, relay.runs.respond). Verified staff and loopback-redirect clients (Claude Code and Codex plugin installs) keep the full set. Source: Relay core-dev 18c38aa78 and 11de3fbf1, not yet in production.
+
 | Tool | Read only | Open world | Destructive | Justification |
 | --- | --- | --- | --- | --- |
-| `relay_match_skills` | false | false | false | It persists an internal, auditable routing decision. It cannot change public internet state and does not delete or irreversibly overwrite data. |
-| `relay_activate_skill` | true | false | false | It reads one already-approved immutable skill version from a prior decision. |
-| `relay_skill_read` | true | false | false | It reads one authorized file from the activated immutable package version. |
+| `relay_match_skills` | false | false | false | Persists an internal, auditable routing decision; changes nothing outside Relay. |
+| `relay_activate_skill` | true | false | false | Reads one already-approved immutable skill version from a prior decision. |
+| `relay_skill_read` | true | false | false | Reads one authorized file from the activated immutable package version. |
+| `relay_list_assets` | true | false | false | Lists Library agents and workflows the user may see. |
+| `relay_get_asset` | true | false | false | Reads one Library agent or workflow. |
+| `relay_create_run` | false | false | true | Starts a task in the user's workspace that can use prepaid usage. |
+| `relay_list_runs` | true | false | false | Lists the user's recent tasks and deliverables. |
+| `relay_get_run` | false | false | false | Reads a task; reading a finished paid task can settle its charge, so it is not read-only. |
+| `relay_respond_to_run` | false | false | true | Answers a task's question or approves or rejects its output. |
+| `relay_get_authenticated_actor` | true | false | false | Returns the signed-in user and workspace. |
+
+OAuth discovery metadata still lists all 18 scopes because the client is unknown before sign-in; say so in reviewer notes. Before submitting, connect live from ChatGPT and confirm it accepts fewer scopes than it asked for without looping on consent. Tool responses must carry no prices, credit balances or upgrade prompts (guideline 5.1; open item F3).
 
 ## Starter prompts
 
@@ -37,7 +48,7 @@ Status: gated v0.2.1 corrective-release draft. Relay v0.1.56 and the four exact 
 
 ## Registered app mapping
 
-1. Register `https://relay.builtbyrose.co/mcp` in ChatGPT developer mode only after production OAuth qualification passes.
+1. Register `https://itsrelay.app/mcp` in ChatGPT developer mode only after production OAuth qualification passes.
 2. Copy the resulting `plugin_asdk_app...` technical ID from the browser URL.
 3. Generate `plugins/relay-skills/.app.json` with that exact mapping and add `"apps": "./.app.json"` to the Codex manifest.
 4. Re-run `npm run verify:release`, local fresh-chat UAT, and the portal tool scan. Never invent or preallocate this ID.
