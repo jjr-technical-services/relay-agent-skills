@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the Claude directory edition of Relay's nonprofit skills.
+// Builds Tag Team, the Claude directory edition of Relay's skills.
 //
 // The Claude plugin directory accepts plugins from organizations that are not
 // Verified only when every file is Markdown, text, JSON, YAML or an image, the
@@ -19,25 +19,37 @@ const root = path.resolve(import.meta.dirname, '..');
 const source = path.join(root, 'plugins/relay-skills');
 
 export const DIRECTORY_PLUGIN = {
-  folder: 'plugins/relay-nonprofits',
-  name: 'itsrelay-nonprofits',
-  displayName: 'Relay for Nonprofits',
-  description: 'Grant proposals, funder reports, budgets, donor stewardship and board prep for nonprofit teams, with an optional connection to Relay at itsrelay.app.',
+  folder: 'plugins/tag-team',
+  name: 'itsrelay-tag-team',
+  displayName: 'Tag Team',
+  description: 'A teammate for the work between meetings: budgets and cash forecasts, board and funder reports, grant proposals, sales forecasts, customer health, marketing plans, onboarding, process maps and survey analysis. Works on its own, or tags in Relay agents at itsrelay.app.',
 };
 
 export const DIRECTORY_SKILLS = [
-  'write-funder-report',
-  'write-grant-proposal',
-  'research-grant-prospects',
-  'build-grant-budget',
-  'build-logic-model',
-  'design-program-evaluation',
-  'plan-donor-stewardship',
-  'plan-fundraising-campaign',
-  'plan-corporate-partnership',
+  // Finance and operations
+  'build-operating-budget',
+  'build-cash-forecast',
+  'model-unit-economics',
+  'map-business-process',
+  'answer-security-questionnaire',
+  // Leadership and people
   'prepare-board-meeting',
+  'plan-new-hire-onboarding',
+  'kpi-tree',
+  'negotiate-tactically',
+  // Sales and marketing
+  'review-sales-forecast',
+  'design-customer-health-score',
+  'develop-marketing-strategy',
+  'research-competitive-positioning',
+  'repurpose-content',
+  'analyze-survey-results',
+  // Mission and funding
+  'write-grant-proposal',
+  'write-funder-report',
   'write-impact-story',
-  'report-communications-performance',
+  // Quality and routing
+  'verify-source-claims',
   'relay-skill-router',
 ];
 
@@ -112,9 +124,9 @@ export async function build(target) {
     homepage: 'https://itsrelay.app',
     repository: 'https://github.com/jjr-technical-services/relay-agent-skills',
     license: 'MIT',
-    keywords: ['nonprofit', 'grants', 'fundraising', 'funder-report', 'board'],
+    keywords: ['operations', 'finance', 'board', 'sales', 'marketing', 'grants', 'agents'],
     categories: ['productivity'],
-    tags: ['nonprofit', 'grants', 'fundraising'],
+    tags: ['operations', 'finance', 'marketing', 'nonprofit'],
     skills: './skills/',
     mcpServers: './.mcp.json',
   };
