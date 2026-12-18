@@ -114,8 +114,8 @@ export async function build(target) {
       else await cp(file, dest);
     }
   }
-  await mkdir(path.join(target, 'assets'), { recursive: true });
-  await cp(path.join(source, 'assets/relay-icon.png'), path.join(target, 'assets/relay-icon.png'));
+  await mkdir(path.join(target, '.claude-plugin'), { recursive: true });
+  await cp(path.join(source, 'assets/relay-icon.png'), path.join(target, '.claude-plugin/icon.png'));
   const manifest = {
     name: DIRECTORY_PLUGIN.name,
     version,
