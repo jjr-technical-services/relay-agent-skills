@@ -2,7 +2,7 @@
   "mcpServers": {
     "relay_skills": {
       "type": "http",
-      "url": "https://relay.builtbyrose.co/mcp",
+      "url": "https://itsrelay.app/mcp",
       "scopes": [
         "offline_access",
         "relay.skills.read",
