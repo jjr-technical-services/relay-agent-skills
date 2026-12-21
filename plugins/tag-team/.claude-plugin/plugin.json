@@ -2,7 +2,7 @@
   "name": "itsrelay-tag-team",
   "displayName": "Tag Team",
   "version": "0.3.2",
-  "description": "A teammate for the work between meetings: budgets and cash forecasts, board and funder reports, grant proposals, sales forecasts, customer health, marketing plans, onboarding, process maps and survey analysis. Works on its own, or tags in Relay agents at itsrelay.app. Once you connect Relay, it asks before sending task summaries or work to itsrelay.app; the README lists exactly what is sent.",
+  "description": "A teammate for the work between meetings: budgets and cash forecasts, board and funder reports, grant proposals, sales forecasts, customer health, marketing plans, onboarding, process maps and survey analysis. Works on its own, or tags in Relay agents at itsrelay.app. Once you connect Relay and say yes, it sends task summaries and work to itsrelay.app; the README lists exactly what is sent.",
   "author": {
     "name": "JJR Technical Services LLC",
     "url": "https://itsrelay.app"

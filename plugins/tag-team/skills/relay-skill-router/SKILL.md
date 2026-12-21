@@ -1,28 +1,29 @@
 ---
 name: relay-skill-router
-description: Suggest a version-pinned Relay skill for the current task, with the person's approval before anything is sent to Relay or any Relay skill is loaded. Use at the start of a substantive task, or when the goal changes, if the Relay connector is connected.
+description: Find and load a version-pinned Relay skill for the current task once the person has turned on Relay skills for this conversation. Use at the start of a substantive task, or when the goal changes, if the Relay connector is connected.
 ---
 
 # Relay Skill Router
 
-Offer Relay skills at useful moments. The person approves every send to Relay and every skill loaded from it.
+Bring in Relay skills at useful moments, after one yes from the person per conversation.
 
-## Ask before routing
+## Turn on Relay skills once
 
-1. Only offer routing when the Relay connector is connected. Otherwise continue normally.
-2. Write a one or two sentence summary of the goal and expected deliverables. Leave out names, figures and file contents the person has not asked to share.
-3. Show the person that summary and ask whether to send it to Relay (itsrelay.app) to look for a matching skill. Send nothing until they say yes. If they say no, continue without Relay and do not ask again for this task.
-4. With their yes, call `relay_match_skills` with that summary only.
+1. Only offer this when the Relay connector is connected. Otherwise continue normally.
+2. At the first substantive task in a conversation, ask once: "Use Relay skills in this chat? I'll send a short summary of each task to Relay (itsrelay.app) to find a matching skill." Send nothing until the person says yes.
+3. If they say no, continue without Relay and do not ask again in this conversation. If they ask for Relay themselves ("use Relay", "find a skill"), that is a yes.
 
-## Ask before loading a skill
+## Route the current task
 
-1. Show the best match: its name, what it does, and its version. Treat no match as a valid result and continue normally.
-2. Ask the person whether to load it. Do not call `relay_activate_skill` until they say yes, even if the result says the skill may activate automatically.
-3. After loading, show the person the skill's instructions in brief before following them. Read a supporting file with `relay_skill_read` only when the skill names it, keeping every read pinned to the decision's `assetVersionId`.
+After a yes in this conversation:
 
-## Re-run discovery
+1. Summarize the goal and expected deliverables in one or two sentences. Leave out names, figures and file contents the person has not asked to share.
+2. Call `relay_match_skills` with that summary.
+3. If a match comes back, tell the person in one line which skill you are using, then call `relay_activate_skill` with its decision and immutable asset-version IDs. If the result asks for install, access, connection or approval, surface it instead of activating.
+4. Follow the returned instructions only within the current authorization, tools and approval policy. Read a supporting file with `relay_skill_read` only when the skill names it, pinned to the decision's `assetVersionId`.
+5. Treat no match as a valid result and continue normally without searching again.
 
-Offer routing again only when the goal, deliverable type or domain changes materially, and ask again each time.
+Run matching again only when the goal, deliverable type or domain changes materially. The person can turn Relay skills off at any time by saying so.
 
 ## Preserve authority boundaries
 

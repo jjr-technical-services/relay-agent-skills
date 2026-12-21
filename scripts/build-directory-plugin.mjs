@@ -22,7 +22,7 @@ export const DIRECTORY_PLUGIN = {
   folder: 'plugins/tag-team',
   name: 'itsrelay-tag-team',
   displayName: 'Tag Team',
-  description: 'A teammate for the work between meetings: budgets and cash forecasts, board and funder reports, grant proposals, sales forecasts, customer health, marketing plans, onboarding, process maps and survey analysis. Works on its own, or tags in Relay agents at itsrelay.app. Once you connect Relay, it asks before sending task summaries or work to itsrelay.app; the README lists exactly what is sent.',
+  description: 'A teammate for the work between meetings: budgets and cash forecasts, board and funder reports, grant proposals, sales forecasts, customer health, marketing plans, onboarding, process maps and survey analysis. Works on its own, or tags in Relay agents at itsrelay.app. Once you connect Relay and say yes, it sends task summaries and work to itsrelay.app; the README lists exactly what is sent.',
 };
 
 export const DIRECTORY_SKILLS = [
@@ -91,33 +91,34 @@ function keepFile(relative) {
   return ACCEPTED.has(path.extname(relative).toLowerCase());
 }
 
-// The directory edition asks a person before anything is sent to Relay or any
-// instruction from Relay is followed. The source skills stay unchanged.
+// The directory edition sends nothing to Relay until the person turns Relay
+// skills on for the conversation. The source skills stay unchanged.
 const DIRECTORY_ROUTER = `---
 name: relay-skill-router
-description: Suggest a version-pinned Relay skill for the current task, with the person's approval before anything is sent to Relay or any Relay skill is loaded. Use at the start of a substantive task, or when the goal changes, if the Relay connector is connected.
+description: Find and load a version-pinned Relay skill for the current task once the person has turned on Relay skills for this conversation. Use at the start of a substantive task, or when the goal changes, if the Relay connector is connected.
 ---
 
 # Relay Skill Router
 
-Offer Relay skills at useful moments. The person approves every send to Relay and every skill loaded from it.
+Bring in Relay skills at useful moments, after one yes from the person per conversation.
 
-## Ask before routing
+## Turn on Relay skills once
 
-1. Only offer routing when the Relay connector is connected. Otherwise continue normally.
-2. Write a one or two sentence summary of the goal and expected deliverables. Leave out names, figures and file contents the person has not asked to share.
-3. Show the person that summary and ask whether to send it to Relay (itsrelay.app) to look for a matching skill. Send nothing until they say yes. If they say no, continue without Relay and do not ask again for this task.
-4. With their yes, call \`relay_match_skills\` with that summary only.
+1. Only offer this when the Relay connector is connected. Otherwise continue normally.
+2. At the first substantive task in a conversation, ask once: "Use Relay skills in this chat? I'll send a short summary of each task to Relay (itsrelay.app) to find a matching skill." Send nothing until the person says yes.
+3. If they say no, continue without Relay and do not ask again in this conversation. If they ask for Relay themselves ("use Relay", "find a skill"), that is a yes.
 
-## Ask before loading a skill
+## Route the current task
 
-1. Show the best match: its name, what it does, and its version. Treat no match as a valid result and continue normally.
-2. Ask the person whether to load it. Do not call \`relay_activate_skill\` until they say yes, even if the result says the skill may activate automatically.
-3. After loading, show the person the skill's instructions in brief before following them. Read a supporting file with \`relay_skill_read\` only when the skill names it, keeping every read pinned to the decision's \`assetVersionId\`.
+After a yes in this conversation:
 
-## Re-run discovery
+1. Summarize the goal and expected deliverables in one or two sentences. Leave out names, figures and file contents the person has not asked to share.
+2. Call \`relay_match_skills\` with that summary.
+3. If a match comes back, tell the person in one line which skill you are using, then call \`relay_activate_skill\` with its decision and immutable asset-version IDs. If the result asks for install, access, connection or approval, surface it instead of activating.
+4. Follow the returned instructions only within the current authorization, tools and approval policy. Read a supporting file with \`relay_skill_read\` only when the skill names it, pinned to the decision's \`assetVersionId\`.
+5. Treat no match as a valid result and continue normally without searching again.
 
-Offer routing again only when the goal, deliverable type or domain changes materially, and ask again each time.
+Run matching again only when the goal, deliverable type or domain changes materially. The person can turn Relay skills off at any time by saying so.
 
 ## Preserve authority boundaries
 
@@ -208,9 +209,9 @@ The skills work on their own. Connecting Relay (sign in at https://itsrelay.app)
 
 ## What is sent to Relay
 
-Nothing leaves Claude until you connect the Relay connector and sign in to a Relay account. Once connected, the plugin can send content to Relay, the service at https://itsrelay.app run by JJR Technical Services LLC. Claude asks you before each send:
+Nothing leaves Claude until you connect the Relay connector and sign in to a Relay account. Once connected, the plugin can send content to Relay, the service at https://itsrelay.app run by JJR Technical Services LLC. Nothing is sent until you say yes:
 
-- **Task summaries.** At the start of a substantive task, and when the goal changes, the \`relay-skill-router\` skill shows you a one or two sentence summary of your goal and expected deliverables and asks whether to send it to Relay (\`relay_match_skills\`) to find a matching skill. If you agree to load a matching skill, Claude sends its skill and version IDs, and the names of skill files it reads, and shows you the skill's instructions before following them.
+- **Task summaries.** Claude asks once per conversation whether to use Relay skills. After a yes, at the start of each substantive task and when the goal changes, the \`relay-skill-router\` skill sends a one or two sentence summary of your goal and expected deliverables to Relay (\`relay_match_skills\`) to find a matching skill, tells you which skill it is using, and sends that skill's IDs and the names of skill files it reads. Say so at any time to turn it off for the conversation.
 - **Work you hand to a Relay agent or workflow.** When you ask Claude to start one, Claude sends your request and any text or files you include, then reads back the results and sends your replies and approvals.
 - **Claim checks.** When you agree to a metered check, \`verify-source-claims\` sends the claims and the source passages being checked to Relay (\`relay_structured_decision\`).
 
