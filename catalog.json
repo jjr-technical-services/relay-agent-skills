@@ -124,7 +124,7 @@
       "name": "daily-meeting-prep",
       "plugin": "relay-skills",
       "path": "plugins/relay-skills/skills/daily-meeting-prep",
-      "description": "Prepare one concise, reviewable brief for every meeting on the coming day, flag conflicts and open preparation, enrich exact Calendar matches with bounded HQ context, and optionally email the finished brief when the user requests delivery. Use for tomorrow briefs, daily agendas, meeting preparation summaries, or HQ-enriched calendar reviews.",
+      "description": "Prepare one concise, reviewable brief for every meeting on the coming day from any connected calendar or a pasted agenda, flag conflicts and open preparation, and optionally email the finished brief when the user requests delivery. Use for tomorrow briefs, daily agendas, meeting preparation summaries, or calendar reviews.",
       "category": "Finance and operations"
     },
     {
