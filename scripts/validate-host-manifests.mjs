@@ -43,21 +43,21 @@ async function main() {
   assert(PUBLIC_SKILL_SLUGS.every((name) => names.includes(name)), 'Native catalog must preserve the original governed skills.');
   assert(catalog.skills.every((skill) => skill.plugin === 'relay-skills'), 'Every native catalog skill must belong to relay-skills.');
 
-  assert(claudeManifest.privacyPolicyUrl === 'https://relay.builtbyrose.co/privacy', 'Claude directory privacy policy URL is required.');
-  assert(codexManifest.interface?.supportURL === 'https://relay.builtbyrose.co/support', 'OpenAI directory support URL is required.');
+  assert(claudeManifest.privacyPolicyUrl === 'https://itsrelay.app/privacy', 'Claude directory privacy policy URL is required.');
+  assert(codexManifest.interface?.supportURL === 'https://itsrelay.app/support', 'OpenAI directory support URL is required.');
   assert(claudeManifest.icon === './assets/relay-icon.png', 'Claude directory icon must use the approved Relay image.');
   await access(path.join(root, 'plugins/relay-skills', claudeManifest.icon));
 
   const codexServer = codexMcp.mcpServers?.relay_skills;
   assert(codexServer?.type === 'http', 'Codex MCP transport must be http.');
   assert(JSON.stringify(codexServer.scopes) === JSON.stringify(scopes), 'Codex OAuth scopes must request refresh-token access.');
-  assert(codexServer?.url === 'https://relay.builtbyrose.co/mcp', 'Codex MCP URL is invalid.');
+  assert(codexServer?.url === 'https://itsrelay.app/mcp', 'Codex MCP URL is invalid.');
   assert(!('oauth_resource' in codexServer), 'Codex must discover the single OAuth resource from Relay metadata instead of duplicating it.');
   assert(Object.keys(codexMcp.mcpServers || {}).length === 1, 'Codex .mcp.json must contain only the relay_skills server.');
 
   const claudeServer = claudeMcp.mcpServers?.relay_skills;
   assert(claudeServer?.type === 'http', 'Claude MCP transport must be http.');
-  assert(claudeServer?.url === 'https://relay.builtbyrose.co/mcp', 'Claude MCP URL is invalid.');
+  assert(claudeServer?.url === 'https://itsrelay.app/mcp', 'Claude MCP URL is invalid.');
   assert(claudeServer?.oauth?.scopes === scopes.join(' '), 'Claude OAuth scopes must be one space-separated string.');
   assert(!claudeMcp.mcp_servers, 'Claude MCP config must not use the Codex mcp_servers wrapper.');
 

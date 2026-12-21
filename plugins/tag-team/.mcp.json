@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "relay": {
+      "type": "http",
+      "url": "https://itsrelay.app/mcp",
+      "oauth": {
+        "scopes": "offline_access relay.skills.read relay.skills.route relay.skills.activate relay.assets.read relay.runs.create relay.runs.read relay.runs.respond"
+      }
+    }
+  }
+}
