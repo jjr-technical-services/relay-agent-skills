@@ -22,7 +22,7 @@ export const DIRECTORY_PLUGIN = {
   folder: 'plugins/tag-team',
   name: 'itsrelay-tag-team',
   displayName: 'Tag Team',
-  description: 'A teammate for the work between meetings: budgets and cash forecasts, board and funder reports, grant proposals, sales forecasts, customer health, marketing plans, onboarding, process maps and survey analysis. Works on its own, or tags in Relay agents at itsrelay.app.',
+  description: 'A teammate for the work between meetings: budgets and cash forecasts, board and funder reports, grant proposals, sales forecasts, customer health, marketing plans, onboarding, process maps and survey analysis. Works on its own, or tags in Relay agents at itsrelay.app. Once you connect Relay, it sends task summaries and the work you hand off to itsrelay.app; the README lists exactly what is sent.',
 };
 
 export const DIRECTORY_SKILLS = [
@@ -155,7 +155,21 @@ ${DIRECTORY_PLUGIN.description}
 
 Skills: ${DIRECTORY_SKILLS.map((s) => `\`${s}\``).join(', ')}.
 
-The skills work on their own. Connecting Relay (sign in at https://itsrelay.app) lets Claude start Relay agents and workflows in your workspace and bring their results back for your approval. Nothing is sent outside your workspace without a named person's approval.
+The skills work on their own. Connecting Relay (sign in at https://itsrelay.app) lets Claude start Relay agents and workflows in your workspace and bring their results back for your approval.
+
+## What is sent to Relay
+
+Nothing leaves Claude until you connect the Relay connector and sign in to a Relay account. Once connected, the plugin sends content to Relay, the service at https://itsrelay.app run by JJR Technical Services LLC, without asking before each send:
+
+- **Task summaries.** At the start of a substantive task, and when the goal changes, the \`relay-skill-router\` skill sends a one or two sentence summary of your goal and expected deliverables to Relay (\`relay_match_skills\`), so Relay can find a matching skill. If a skill is activated, Claude sends the skill and version IDs, and the names of skill files it reads.
+- **Work you hand to a Relay agent or workflow.** When you ask Claude to start one, Claude sends your request and any text or files you include, then reads back the results and sends your replies and approvals.
+- **Claim checks.** When you authorize metered use, \`verify-source-claims\` sends the claims and the source passages being checked to Relay (\`relay_structured_decision\`).
+
+Why: to find skills, run the work you asked for, and return results to you. Relay stores this content in your Relay workspace, keeps skill-routing requests and decisions as records, and may pass content to the AI and structured-decision providers named in the privacy policy to do the work. Relay does not sell it, does not use it for advertising, and does not share it with other customers.
+
+To stop sending, disconnect the Relay connector in Claude, or revoke Claude under connected apps in Relay settings. The other skills keep working without Relay.
+
+## Links
 
 - Privacy: https://itsrelay.app/privacy
 - Terms: https://itsrelay.app/terms
